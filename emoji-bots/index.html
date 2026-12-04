@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-static>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Emoji Bots</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { height: 100dvh; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #f0f7ff; }
+  button, select { font-size: 1.2rem; padding: 8px 12px; border: 0; border-radius: 12px; background: #ffd166; }
+  /* Which bots answer: for the grown-up running the playtest. */
+  #bots { display: flex; gap: 8px; align-items: center; padding: 6px 8px; font-size: 1rem; }
+  #bots label { display: flex; gap: 4px; align-items: center; }
+  #new { margin-left: auto; }
+  deep-chat { flex: 1; min-height: 0; font-size: 1.6rem; }
+  body:not(.ready) deep-chat { visibility: hidden; } /* see index.html */
+  #mic { position: fixed; left: 10px; bottom: 8px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 1.6rem; }
+  #mic.on { background: #ef476f; }
+  [hidden] { display: none !important; }
+</style>
+<div id="bots">
+  <label>A <select id="a" aria-label="First bot"></select></label>
+  <label>B <select id="b" aria-label="Second bot"></select></label>
+  <button id="new" aria-label="New chat · Nuevo">🆕</button>
+</div>
+<!-- font-family named here, or the widget adds a link to Google Fonts for its own font -->
+<deep-chat id="chat" style="display: block; width: 100%; border: none; font-family: system-ui, sans-serif"></deep-chat>
+<script type="module" src="vendor/deepChat.bundle.js"></script>
+<script type="module" src="emoji.js"></script>
+</html>

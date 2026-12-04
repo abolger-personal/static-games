@@ -1,0 +1,17 @@
+{
+  "name": "static-games",
+  "private": true,
+  "description": "Checking tools only (npm run lint). Nothing here is needed to play the games.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.10.0",
+    "eslint-import-resolver-node": "^0.4.0",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-unicorn": "^74.0.0",
+    "globals": "^17.12.0"
+  }
+}
