@@ -39,6 +39,16 @@ export async function ask(bot     , said        , before        )               
   return { text, ms: Math.round(performance.now() - start) };
 }
 
+/** The exchanges the bot whose chat role is `role` has had: each thing the child said, and its answer. */
+export function turnsWith(messages                                   , role        )         {
+  const turns         = [];
+  for (const m of messages) {
+    if (m.role === 'user') turns.push({ said: m.text ?? '', replied: '' });
+    else if (m.role === role && turns.length) turns[turns.length - 1].replied = m.text ?? '';
+  }
+  return turns;
+}
+
 // Words a child might say, in English and Spanish, and the emoji for each. Accents and capitals do
 // not matter ("raton" finds "ratón"), nor does a plural s.
 // ponytail: single words only, so "ice cream" is two hits (🧊 and 🍦 both come). Add phrases if

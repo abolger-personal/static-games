@@ -3,28 +3,62 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<title>Emoji Bots</title>
+<title>Owl Chat</title>
 <style>
   html, body { height: 100%; margin: 0; }
-  body { height: 100dvh; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #f0f7ff; }
-  button, select { font-size: 1.2rem; padding: 8px 12px; border: 0; border-radius: 12px; background: #ffd166; }
-  /* Which bots answer: for the grown-up running the playtest. */
-  #bots { display: flex; gap: 8px; align-items: center; padding: 6px 8px; font-size: 1rem; }
-  #bots label { display: flex; gap: 4px; align-items: center; }
-  #new { margin-left: auto; }
-  deep-chat { flex: 1; min-height: 0; font-size: 1.6rem; }
-  body:not(.ready) deep-chat { visibility: hidden; } /* see index.html */
-  #mic { position: fixed; left: 10px; bottom: 8px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 1.6rem; }
-  #mic.on { background: #ef476f; }
+  body { height: 100dvh; position: relative; overflow: hidden; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #fff8e7; }
+  button { font-size: 1.2rem; padding: 10px 16px; border: 0; border-radius: 12px; background: #ffd166; cursor: pointer; }
+  main { flex: 1; min-height: 0; position: relative; }
+  /* The owl's world fills the screen behind the chat. */
+  #world { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  deep-chat { font-size: 1.3rem; position: relative; transition: opacity 0.3s; }
+  /* Until app.js has set the chat up it shows its maker's notes for programmers. On a slow day
+     that can last many seconds, so the chat stays out of sight until app.js says it is ready. */
+  body:not(.ready) deep-chat { visibility: hidden; }
+  /* While the robot works out its answer the chat and the buttons go away by themselves, so the
+     thinking owl has the screen. They come back with the first words of the answer. */
+  body.thinking deep-chat { opacity: 0; pointer-events: none; }
+  body.thinking #corner, body.thinking #mic, body.thinking #draw { visibility: hidden; }
+  /* Small buttons in the top corner, where the title bar used to be. */
+  #corner { position: absolute; top: 6px; right: 8px; z-index: 1; display: flex; gap: 6px; }
+  #corner button { padding: 8px 12px; opacity: 0.85; }
+  #back { position: absolute; top: 6px; left: 8px; z-index: 3; font-size: 1.6rem; }
+  /* Play: a tap on an empty part of the chat puts the chat and every button away, leaving the
+     world and one button that brings them back. */
+  body.play deep-chat, body.play #corner, body.play #mic, body.play #draw { visibility: hidden; }
+  #mic, #draw { position: absolute; left: 10px; bottom: 8px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 1.6rem; }
+  #draw { left: 76px; }
+  #mic.on, #draw.on { background: #ef476f; }
+  #draw.waiting { outline: 5px solid #06d6a0; } /* a drawing is waiting to be sent */
+  /* The drawing pad covers the messages and leaves the typing row and its buttons showing. */
+  #padbox { position: absolute; inset: 0 0 78px 0; z-index: 2; display: flex; flex-direction: column; background: #fff; border: 4px solid #ffd166; border-radius: 12px; overflow: hidden; }
+  #pad { display: block; flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: crosshair; }
+  #colors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; background: #fff8e7; }
+  #colors button { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 2px solid #999; }
+  #colors button.on { outline: 4px solid #222; outline-offset: 2px; }
+  #wipe { position: absolute; top: 8px; right: 8px; }
   [hidden] { display: none !important; }
+  /* "short" is set by app.js when little height is left, as on a small tablet on its side with the
+     keyboard up: give every pixel to the chat. */
+  body.short #corner, body.short #world { display: none; }
+  body.short deep-chat { font-size: 1.05rem; }
 </style>
-<div id="bots">
-  <label>A <select id="a" aria-label="First bot"></select></label>
-  <label>B <select id="b" aria-label="Second bot"></select></label>
-  <button id="new" aria-label="New chat · Nuevo">🆕</button>
-</div>
-<!-- font-family named here, or the widget adds a link to Google Fonts for its own font -->
-<deep-chat id="chat" style="display: block; width: 100%; border: none; font-family: system-ui, sans-serif"></deep-chat>
+<main>
+  <svg id="world" role="img" aria-label="The owl's world · El mundo del búho"></svg>
+  <span id="corner">
+    <button id="full" hidden aria-label="Full screen · Pantalla completa">⛶</button>
+    <button id="new" aria-label="New chat · Nuevo">🆕</button>
+  </span>
+  <button id="back" hidden aria-label="Back to the chat · Volver al chat">💬</button>
+  <!-- font-family named here, or the widget adds a link to Google Fonts for its own font -->
+<deep-chat id="chat" style="display: block; width: 100%; height: 100%; border: none; font-family: system-ui, sans-serif; background: transparent"></deep-chat>
+  <div id="padbox" hidden>
+    <canvas id="pad"></canvas>
+    <div id="colors"></div>
+    <button id="wipe" aria-label="Start over · Borrar">🗑️</button>
+  </div>
+</main>
+<button id="draw" aria-label="Draw · Dibuja">🖍️</button>
 <script type="module" src="vendor/deepChat.bundle.js"></script>
-<script type="module" src="emoji.js"></script>
+<script type="module" src="app.js"></script>
 </html>

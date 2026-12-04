@@ -1,11 +1,11 @@
 # Licences
 
-Emoji Bots: tiny chatbots that answer only in emoji and run entirely in your browser.
-Nothing you type is sent anywhere; conversations are kept only in this browser's own storage.
+Emoji Bots: a clockwork owl to play with and a tiny chatbot that answers only in emoji, all
+running in your browser. Nothing you type or draw is sent anywhere; conversations are kept only in this browser's own storage.
 
 | Part | Licence |
 |---|---|
-| The page, the bots and the tiny model | made for this project |
+| The page, the owl, the bot and the tiny model | made for this project |
 | Deep Chat (`vendor/deepChat.bundle.js`), the chat widget | MIT, Copyright (c) 2024 Ovidijus Parsiunas (below) |
 | Noto Emoji (`fonts/NotoEmoji.ttf`), the black-and-white emoji | SIL Open Font License 1.1, Google (`fonts/Noto-LICENSE.txt`) |
 
