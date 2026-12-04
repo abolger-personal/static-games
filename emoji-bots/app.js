@@ -279,10 +279,15 @@ chat.connect = {
   },
 };
 
+// 🆕 starts the game over and forgets everything it saved on this tablet: the chat and drawings, the
+// robot's name, the owl's last moves, the emoji font and the ids. Nothing another game saved is
+// touched. At home the device id stays, as the server keeps this child's math level under it.
+// The page then loads again, so nothing forgotten lingers on screen.
+const SAVED = ['kidchat', 'kidchat-id', 'kidchat-robot', 'kidchat-moves', 'emoji-font', ...(STATIC ? ['kidchat-kid'] : [])];
 document.getElementById('new').addEventListener('click', () => {
-  localStorage.setItem('kidchat-id', (chatId = newId()));
   chat.clearMessages();
-  world.restart(); // the mouse game goes back to three mice
+  for (const key of SAVED) localStorage.removeItem(key);
+  location.reload();
 });
 
 // Full screen hides the browser's own bars, which matters most on a small tablet.

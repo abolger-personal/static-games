@@ -4,6 +4,12 @@ Newest first. `build_site.py` publishes this file with the game, so write it for
 their grown-ups: what changed, in plain words. Nothing about the home server. Each entry is
 `## <version> (<date>)`.
 
+## 1.0.1 (2026-12-03)
+
+- 🆕 starts completely fresh: it forgets the chat, drawings, the robot's name and the owl's last
+  moves. Other games on this site are not touched.
+- A new page, "About these games", says what they are for and where your saves live.
+
 ## 1.0 (2026-12-03)
 
 - Emoji Bots is here: a clockwork owl in its little world, and a robot friend who answers only in

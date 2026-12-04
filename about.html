@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Static Games</title>
+<style>
+  :root { --paper: #fff8e7; --ink: #222; --card: #ffd166; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #1d1b16; --ink: #f3ecd9; --card: #3d3420; } }
+  body { margin: 0; padding: 24px 16px; font-family: system-ui, sans-serif; line-height: 1.5; background: var(--paper); color: var(--ink); }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { margin: 0 0 12px; }
+  h2 { margin: 28px 0 8px; font-size: 1.2rem; }
+  p, ul { margin: 0 0 12px; }
+  a { color: inherit; }
+  .card { padding: 16px; border-radius: 14px; background: var(--card); }
+  footer { margin-top: 32px; font-size: 0.9rem; opacity: 0.8; }
+</style>
+<main>
+  <p><a href="./">← All games</a></p>
+  <h1>About Static Games</h1>
+  <p>I'm using AI to help me build the kinds of games I've always loved to play, in a way that is
+    safe for kids, easy for parents to check, and easy to share.</p>
+
+  <h2>What makes them safe</h2>
+  <ul>
+    <li>Every game runs entirely in your browser. There are no accounts, ads, analytics or tracking.</li>
+    <li>Nothing you type, draw or make is sent anywhere. Each page carries security rules that let
+      it load only its own files from this site and talk to nothing else.</li>
+    <li>Where a game has AI in it, the AI is small, runs on your own device, and can only answer
+      from a fixed set: Emoji Bots' robot can only reply in emoji, and its owl can only do moves
+      from a fixed list.</li>
+  </ul>
+
+  <h2>Where your saved games live</h2>
+  <div class="card">
+    <p>Anything a game "saves" (a conversation, a drawing, a name you gave a character) is kept only
+      in this browser's own storage, on this device. It is never uploaded, and I cannot see it.
+      Another device, or another browser on the same device, starts fresh.</p>
+    <p>A game's 🆕 button starts that game's conversation over and leaves every other game alone.
+      To erase everything, clear this site's data in your browser's settings (the site is
+      <em>abolger-personal.github.io</em>; clearing it erases every game here). A private window
+      forgets everything when it closes.</p>
+  </div>
+
+  <h2>Check it yourself</h2>
+  <p>All the code is public at
+    <a href="https://github.com/abolger-personal/static-games">github.com/abolger-personal/static-games</a>.
+    Each game's folder has a <code>CHANGELOG.md</code> saying what changed, and a
+    <code>LICENSES.md</code> listing everything it borrows.</p>
+
+  <footer>
+    <p>© 2026 Adrienne Bolger. All rights reserved. Parts made by others, listed in each game's
+      <code>LICENSES.md</code>, keep their own licences.</p>
+  </footer>
+</main>
+</html>
