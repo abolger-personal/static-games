@@ -4,6 +4,12 @@ Newest first. `build_site.py` publishes this file with the game, so write it for
 their grown-ups: what changed, in plain words. Nothing about the home server. Each entry is
 `## <version> (<date>)`.
 
+## 1.1 (2026-12-03)
+
+- A card for grown-ups: hold 👪 in the top corner for two seconds. It says what the game does,
+  what the robot can say, what is saved and how to erase it. A quick tap only says "Hold for
+  grown-ups", so kids don't open it by accident.
+
 ## 1.0.2 (2026-12-03)
 
 - A new name, 🦉⚙️ Owl-tomaton, and a new address to match: …/static-games/owl-tomaton/.

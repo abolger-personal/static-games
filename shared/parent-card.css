@@ -1,0 +1,25 @@
+/* The parent card (parent-card.js): the 👪 button, its hold ring, and the card. */
+#parent-button { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#parent-button::before {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(#06d6a0 var(--held, 0%), transparent 0); opacity: 0;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+}
+#parent-button.holding::before { opacity: 1; animation: parent-hold 2s linear forwards; }
+@property --held { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes parent-hold { to { --held: 100%; } }
+#parent-button.hint::after {
+  content: 'Hold for grown-ups · Mantén pulsado (adultos)'; position: absolute; top: 110%; right: 0;
+  white-space: nowrap; font-size: 0.9rem; padding: 6px 10px; border-radius: 8px; background: #222; color: #fff;
+}
+#parent-card {
+  max-width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box;
+  border: 0; border-radius: 16px; padding: 20px; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #fff8e7;
+}
+#parent-card::backdrop { background: rgb(0 0 0 / 50%); }
+#parent-card h2 { margin: 0 0 8px; }
+#parent-card h3 { margin: 16px 0 4px; font-size: 1rem; }
+#parent-card p { margin: 0 0 8px; }
+#parent-card .links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; }
+#parent-card .close { display: block; margin: 16px 0 0 auto; }

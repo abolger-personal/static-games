@@ -15,6 +15,11 @@ Small games that run entirely in the browser, served by GitHub Pages from this r
   next time" that 🆕 leaves behind. All games here share one browser storage (the
   `abolger-personal.github.io` address), so each game uses keys no other game uses (a new game
   starts them with its folder name) and 🆕 removes only those. Each game's build checks that every key it saves is on its 🆕 list.
+- **Every game has a parent card**: a 👪 button that opens, only after a 2-second hold, the game's
+  own `<dialog id="parent-card">` saying what the game does, what its AI can say, what it saves and
+  how to erase it, linking the about page, changelog, licences and source. The button, the hold
+  and the look are shared (`shared/parent-card.js`, `shared/parent-card.css`); every sentence on
+  a card must be true of its game.
 
 ## Layout
 
@@ -23,6 +28,7 @@ Small games that run entirely in the browser, served by GitHub Pages from this r
 | `index.html` | The list of games |
 | `about.html` | What the games are for, where saves live (this browser only), copyright |
 | `shared/eslint-rules.js` | The code limits every game is held to |
+| `shared/parent-card.js`, `.css` | The parent card's 👪 button, its hold-to-open gate and its look |
 | `eslint.config.js` | Runs those limits on each game in `GAMES` |
 | `owl-tomaton/` | 🦉⚙️ Owl-tomaton. Built by `~/Code/local_ai/kid_chatbot/build_site.py`: edit it there, not here |
 
@@ -43,6 +49,8 @@ Small games that run entirely in the browser, served by GitHub Pages from this r
    - [ ] 🆕 starts completely fresh (the name you gave, the conversation, everything), and the
      game reloads without errors.
    - [ ] No microphone or anything else that would need a server.
+   - [ ] 👪: a tap says "Hold for grown-ups"; a 2-second hold opens the card; every sentence on
+     it is still true of the game (new features, new saved things, what the AI can say).
 4. `npm run lint` here, then commit and push. GitHub Pages publishes in about a minute; open the
    live address once to see the new version is there.
 

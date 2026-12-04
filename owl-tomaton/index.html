@@ -4,6 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>🦉⚙️ Owl-tomaton</title>
+<link rel="stylesheet" href="../shared/parent-card.css">
 <style>
   html, body { height: 100%; margin: 0; }
   body { height: 100dvh; position: relative; overflow: hidden; display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #fff8e7; }
@@ -46,6 +47,7 @@
 <main>
   <svg id="world" role="img" aria-label="The owl's world · El mundo del búho"></svg>
   <span id="corner">
+    <button id="parent-button" aria-label="For grown-ups: hold · Para adultos: mantén">👪</button>
     <button id="full" hidden aria-label="Full screen · Pantalla completa">⛶</button>
     <button id="new" aria-label="New chat · Nuevo">🆕</button>
   </span>
@@ -59,6 +61,33 @@
   </div>
 </main>
 <button id="draw" aria-label="Draw · Dibuja">🖍️</button>
+<!-- Owl-tomaton's parent card. build_site.py puts it in the public page; static-games'
+     shared/parent-card.js opens it after the 👪 button is held. Keep every sentence true: a
+     parent will check it against the game. -->
+<dialog id="parent-card" aria-labelledby="parent-card-title">
+  <h2 id="parent-card-title">👪 For grown-ups</h2>
+  <p>🦉⚙️ Owl-tomaton is a clockwork owl to play with and a robot friend who answers only in emoji.
+    Your child types or draws; the robot answers in emoji, and the owl acts out its answers and
+    simple orders like "jump" or "fly to the tree".</p>
+  <h3>What the robot can say</h3>
+  <p>Only emoji, six at most. It is a tiny program (under a megabyte) running on this device, not
+    an online AI. It cannot write words or links, and it does not remember earlier messages. It
+    learned from made-up messages, none from real children.</p>
+  <h3>What is saved, and where</h3>
+  <p>The conversation, drawings, the name your child gives the robot and the owl's last moves, all
+    in this browser on this device only. Nothing is sent anywhere: no accounts, ads or tracking,
+    and the page's security rules let it talk to nothing but its own files.</p>
+  <h3>Erasing it</h3>
+  <p>🆕 (top corner) erases all of it and starts fresh. No other game is touched.</p>
+  <div class="links">
+    <a href="../about.html">About these games</a>
+    <a href="https://github.com/abolger-personal/static-games/blob/main/owl-tomaton/CHANGELOG.md" target="_blank" rel="noopener noreferrer">What's new</a>
+    <a href="https://github.com/abolger-personal/static-games/blob/main/owl-tomaton/LICENSES.md" target="_blank" rel="noopener noreferrer">Licences</a>
+    <a href="https://github.com/abolger-personal/static-games" target="_blank" rel="noopener noreferrer">Source code</a>
+  </div>
+  <button class="close">Close · Cerrar</button>
+</dialog>
+<script type="module" src="../shared/parent-card.js"></script>
 <script type="module" src="vendor/deepChat.bundle.js"></script>
 <script type="module" src="app.js"></script>
 </html>
