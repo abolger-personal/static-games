@@ -1,6 +1,6 @@
 # Licences
 
-Emoji Bots: a clockwork owl to play with and a tiny chatbot that answers only in emoji, all
+Owl-tomaton: a clockwork owl to play with and a tiny chatbot that answers only in emoji, all
 running in your browser. Nothing you type or draw is sent anywhere; conversations are kept only in this browser's own storage.
 
 | Part | Licence |

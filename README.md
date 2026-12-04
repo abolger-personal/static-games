@@ -24,7 +24,27 @@ Small games that run entirely in the browser, served by GitHub Pages from this r
 | `about.html` | What the games are for, where saves live (this browser only), copyright |
 | `shared/eslint-rules.js` | The code limits every game is held to |
 | `eslint.config.js` | Runs those limits on each game in `GAMES` |
-| `emoji-bots/` | Emoji Bots. Built by `~/Code/local_ai/kid_chatbot/build_site.py`: edit it there, not here |
+| `owl-tomaton/` | 🦉⚙️ Owl-tomaton. Built by `~/Code/local_ai/kid_chatbot/build_site.py`: edit it there, not here |
+
+## Publishing a game
+
+1. **Build** it from its source repo (for Owl-tomaton: `.venv/bin/python build_site.py` in
+   `kid_chatbot`, after `./check.sh` passes). The build's own checks cover the name in the tab,
+   the changelog heading, the front-page link, old names, the 🆕 list and the security tag.
+2. **Changelog**: a new `## <version> (<date>)` entry in the game's `CHANGELOG.md`, written for
+   players and parents.
+3. **Play it locally before it goes public**: `python3 -m http.server 8765 --bind 0.0.0.0` in this
+   folder, then open `http://<this computer's address>:8765/<game>/` on a tablet on the home
+   Wi-Fi (`ipconfig getifaddr en0` gives the address). Check by eye:
+   - [ ] The browser tab shows the game's name and emoji, not a working title.
+   - [ ] The front page (`/`) lists the game with the same name, and its link opens it.
+   - [ ] The about page still describes the games correctly.
+   - [ ] Play a minute: it answers, the main toy works, and nothing is cut off on a small screen.
+   - [ ] 🆕 starts completely fresh (the name you gave, the conversation, everything), and the
+     game reloads without errors.
+   - [ ] No microphone or anything else that would need a server.
+4. `npm run lint` here, then commit and push. GitHub Pages publishes in about a minute; open the
+   live address once to see the new version is there.
 
 ## Checks
 

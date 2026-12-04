@@ -3,7 +3,7 @@
 import { game } from './shared/eslint-rules.js';
 
 const GAMES = ['shared/**/*.js'];
-const BUILT = ['emoji-bots/**']; // built by ~/Code/local_ai/kid_chatbot/build_site.py
+const BUILT = ['owl-tomaton/**']; // built by ~/Code/local_ai/kid_chatbot/build_site.py
 
 export default [
   ...game(GAMES),

@@ -1,8 +1,12 @@
-# What's new in Emoji Bots
+# What's new in 🦉⚙️ Owl-tomaton
 
 Newest first. `build_site.py` publishes this file with the game, so write it for the players and
 their grown-ups: what changed, in plain words. Nothing about the home server. Each entry is
 `## <version> (<date>)`.
+
+## 1.0.2 (2026-12-03)
+
+- A new name, 🦉⚙️ Owl-tomaton, and a new address to match: …/static-games/owl-tomaton/.
 
 ## 1.0.1 (2026-12-03)
 
@@ -12,7 +16,7 @@ their grown-ups: what changed, in plain words. Nothing about the home server. Ea
 
 ## 1.0 (2026-12-03)
 
-- Emoji Bots is here: a clockwork owl in its little world, and a robot friend who answers only in
+- Owl-tomaton is here: a clockwork owl in its little world, and a robot friend who answers only in
   emoji. It all runs in your browser: nothing you type or draw is sent anywhere.
 - The robot learned from about 1,500 made-up messages, in English and Spanish: "my tooth fell out"
   → 🦷🧚, "I am sad" → 💙🤗. It does not remember what was said before.
